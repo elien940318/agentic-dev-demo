@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """OTP 회원가입 데모 웹 서버.
-python3 server/app.py → http://localhost:8000
+python3 server/app.py          → http://localhost:8000
+python3 server/app.py <port>   → http://localhost:<port>
 """
 import http.server
 import os
@@ -304,6 +305,7 @@ class AppHandler(http.server.BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    with http.server.HTTPServer(("", PORT), AppHandler) as httpd:
-        print(f"서버 기동: http://localhost:{PORT}/  (종료: Ctrl+C)")
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else PORT
+    with http.server.HTTPServer(("", port), AppHandler) as httpd:
+        print(f"서버 기동: http://localhost:{port}/  (종료: Ctrl+C)")
         httpd.serve_forever()

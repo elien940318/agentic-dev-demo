@@ -2,7 +2,14 @@
 
 ## 게이트 실행 결과
 
-### proof (pytest)
+### 1. 컴파일 (build gate)
+
+```
+$ python3 -m compileall -q server
+# 오류 없음 — BUILD OK
+```
+
+### 2. proof (pytest · 기능·회귀)
 
 ```
 $ python3 proof/run_proof.py
@@ -11,7 +18,20 @@ $ python3 proof/run_proof.py
 [proof] PASS · 10/10 passed → tmp/proof-results.json
 ```
 
-### UI parity
+| 테스트 | AC | 결과 |
+|--------|----|------|
+| test_otp_issue_and_verify | AC-1 | PASS |
+| test_otp_no_issue | AC-1 | PASS |
+| test_otp_wrong_then_lock | AC-3 | PASS |
+| test_otp_expiry | AC-2 | PASS |
+| test_signup_after_otp | AC-1 | PASS |
+| test_signup_rejected_wrong_otp | AC-1 | PASS |
+| test_signup_idempotent | AC-4 | PASS |
+| test_signup_screen_parity | AC-5 | PASS |
+| test_signup_screen_essentials | AC-5 | PASS |
+| test_regression_login_existing_account | 회귀 | PASS |
+
+### 3. UI parity (화면 스냅샷 정합성)
 
 ```
 $ python3 sdd/99_toolchain/01_automation/run_ui_parity.py

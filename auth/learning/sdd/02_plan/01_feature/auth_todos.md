@@ -45,12 +45,22 @@
 
 ## 현재 노트 (Current Notes)
 
-- 구현 완료 후 업데이트 예정
+- 전 단계 구현 완료 · 모든 게이트 통과
+- `OTPService`: clock·otp_gen 의존성 주입으로 결정론적 테스트 보장
+- `SignupService`: `IdempotencyStore.issue_once`로 멱등 재요청 처리 (replay=True)
+- 잔여 위험: 이메일 발송 연동 미구현, 인메모리 저장소(프로세스 재시작 시 초기화)
 
-## 검증 (Validation)
+## 검증 결과 (Validation)
 
 ```bash
-python3 -m compileall -q server
-python3 proof/run_proof.py
-python3 sdd/99_toolchain/01_automation/run_ui_parity.py
+$ python3 -m compileall -q server
+# 오류 없음
+
+$ python3 proof/run_proof.py
+10 passed in 0.02s
+[proof] PASS · 10/10 passed
+
+$ python3 sdd/99_toolchain/01_automation/run_ui_parity.py
+UI parity (스냅샷 대조): 일치
+RESULT: ui_parity 1/1  ·  PASS
 ```

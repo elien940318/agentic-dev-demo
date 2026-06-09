@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+{% block title %}방명록{% endblock %}
+{% block content %}
+
+{% if msg %}
+  <div class="flash {{ 'flash-ok' if ok else 'flash-err' }}">{{ msg }}</div>
+{% endif %}
+
+<div class="section-title">💬 방명록 남기기</div>
+<form method="POST" action="/guestbook" style="margin-bottom:20px;">
+  <div class="form-group">
+    <label>닉네임</label>
+    <input type="text" name="writer" maxlength="20" placeholder="이름을 입력하세요" required/>
+  </div>
+  <div class="form-group">
+    <label>메시지</label>
+    <textarea name="message" maxlength="200" placeholder="방명록을 남겨보세요" style="height:70px"></textarea>
+  </div>
+  <div class="form-group" style="display:flex; align-items:center; justify-content:space-between;">
+    <label class="form-check">
+      <input type="checkbox" name="secret" value="1"/> 비밀글
+    </label>
+    <button class="btn btn-primary" type="submit">남기기</button>
+  </div>
+</form>
+
+<div class="section-title">📋 방명록 목록</div>
+{% if entries %}
+  {% for e in entries %}
+  <div class="gb-entry">
+    <div class="gb-writer">
+      👤 {{ e.writer }}
+      {% if e.secret %}<span class="secret-badge">비밀글</span>{% endif %}
+    </div>
+    <div class="gb-msg">{{ e.message }}</div>
+    {% if e.reply %}
+    <div class="gb-reply">💬 홈피 주인: {{ e.reply }}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="empty-state">아직 방명록이 없습니다.<br>첫 방명록을 남겨보세요!</div>
+{% endif %}
+
+{% endblock %}
